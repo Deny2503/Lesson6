@@ -1,0 +1,14 @@
+﻿@model Lesson6.Models.Feedback
+
+@{
+    ViewData["Title"] = "Відгук відправлено";
+}
+
+<h2>Дякуємо за відгук!</h2>
+
+<p><strong>Ім’я:</strong> @Model.Name</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Повідомлення:</strong></p>
+<p>@Model.Message</p>
+
+<a href="/Feedback/Create" class="btn btn-secondary">Назад до форми</a>

@@ -1,0 +1,13 @@
+﻿@model Lesson6.Models.Product
+
+@{
+    ViewData["Title"] = "Товар створено";
+}
+
+<h2>Товар створено успішно!</h2>
+
+<p><strong>Назва:</strong> @Model.Name</p>
+<p><strong>Ціна:</strong> @Model.Price</p>
+<p><strong>Опис:</strong> @Model.Description</p>
+
+<a href="/Product/Add" class="btn btn-secondary">Додати ще один товар</a>

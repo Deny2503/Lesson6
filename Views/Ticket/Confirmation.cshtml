@@ -1,0 +1,14 @@
+﻿@model Lesson6.Models.TicketOrder
+
+@{
+    ViewData["Title"] = "Підтвердження замовлення";
+}
+
+<h2>Дякуємо за замовлення квитків!</h2>
+
+<p><strong>Ім’я:</strong> @Model.FullName</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Дата події:</strong> @Model.EventDate.ToString("yyyy-MM-dd")</p>
+<p><strong>Кількість квитків:</strong> @Model.TicketsCount</p>
+
+<a href="/Ticket/Order" class="btn btn-secondary">Замовити ще квитки</a>

@@ -1,0 +1,39 @@
+﻿@model Lesson6.Models.TicketOrder
+
+@{
+    ViewData["Title"] = "Замовлення квитка";
+}
+
+<h2>Форма замовлення квитка</h2>
+
+@using (Html.BeginForm("Order", "Ticket", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FullName)
+        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.EventDate)
+        @Html.TextBoxFor(m => m.EventDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.EventDate, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.TicketsCount)
+        @Html.TextBoxFor(m => m.TicketsCount, new { @class = "form-control", type = "number", min = "1", max = "10" })
+        @Html.ValidationMessageFor(m => m.TicketsCount, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Замовити квитки</button>
+}
